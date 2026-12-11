@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGames</title>
+    <!-- Google Fonts: Outfit (Geometric Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-theme="{{ session.get('theme', 'regular') }}">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('dashboard') }}" class="brand">EduGames</a>
+
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                {% if 'user' in session and current_user %}
+
+                <div class="xp-container"
+                    style="display: flex; flex-direction: column; justify-content: center; margin-right: 15px; min-width: 120px;">
+                    <div
+                        style="font-size: 0.75rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between;">
+                        <span>LVL {{ current_user.level_info.level }}</span>
+                        <span style="color: var(--primary);">{{ current_user.level_info.current_xp }} XP</span>
+                    </div>
+                    <div
+                        style="background: rgba(0,0,0,0.1); height: 6px; border-radius: 99px; margin-top: 2px; overflow: hidden; position: relative;">
+                        <div class="xp-bar-fill" style="width: {{ current_user.level_info.progress }}%;">
+                        </div>
+                    </div>
+                    <div style="font-size: 0.65rem; color: var(--text-muted); text-align: right;">{{
+                        current_user.level_info.title }}</div>
+                </div>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('profile') }}" class="nav-link">Profile</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+                {% endif %}
+                <!-- Theme Toggle -->
+                <a href="{{ url_for('update_theme', mode='dark' if session.get('theme') == 'regular' else 'regular') }}"
+                    class="nav-link" aria-label="Toggle Theme">
+                    {% if session.get('theme') == 'dark' %}☀️ Light{% else %}🌙 Dark{% endif %}
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            const btn = document.querySelector('.menu-toggle');
+            nav.classList.toggle('active');
+            btn.classList.toggle('active');
+        }
+    </script>
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- User Header -->
+<div class="card align-center" style="margin-bottom: 40px; padding: 50px 20px; text-align: center;">
+    <div
+        style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 20px; border: 2px solid rgba(255,255,255,0.2);">
+        👤
+    </div>
+    <h1 style="font-size: 3rem; margin-bottom: 10px; color: white;">{{ user }}</h1>
+    <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-bottom: 20px;">Scholar Profile & Statistics</p>
+
+    <div
+        style="font-size: 0.9rem; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: inline-block;">
+        Last Active: {{ user_stats.last_played if user_stats.last_played else 'Never' }}
+    </div>
+</div>
+
+<!-- Theme Switcher -->
+<div class="card align-center" style="margin-bottom: 30px; padding: 20px;">
+    <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: var(--text-main);">🎨 Personalize Your Experience</h3>
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="{{ url_for('update_theme', mode='regular') }}" class="btn"
+            style="background: #f472b6; color: white;">Pink Passion (Default)</a>
+
+        <a href="{{ url_for('update_theme', mode='dark') }}" class="btn"
+            style="background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);">Cyberpunk
+            Dark</a>
+    </div>
+</div>
+
+<!-- Skill Profile -->
+<div class="card" style="margin-bottom: 40px;">
+    <h3 style="margin-bottom: 20px; color: white;">📊 Skill Profile</h3>
+    <div style="max-width: 500px; margin: 0 auto; position: relative;">
+        <canvas id="skillChart"
+            data-skills='{{ skill_data | tojson | default ({ "Logic": 0, "Coding": 0, "Memory": 0 }, true) }}'></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const canvas = document.getElementById('skillChart');
+    const ctx = canvas.getContext('2d');
+    const skillData = JSON.parse(canvas.dataset.skills);
+
+    new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: Object.keys(skillData),
+            datasets: [{
+                label: 'Skill Level',
+                data: Object.values(skillData),
+                fill: true,
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                borderColor: 'rgb(255, 99, 132)',
+                pointBackgroundColor: 'rgb(255, 99, 132)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(255, 99, 132)'
+            }]
+        },
+        options: {
+            elements: { line: { borderWidth: 3 } },
+            scales: {
+                r: {
+                    angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
+                    grid: { color: 'rgba(255, 255, 255, 0.2)' },
+                    pointLabels: { color: 'white', font: { size: 14 } },
+                    ticks: { backdropColor: 'transparent', color: 'white', display: false }
+                }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+
+<!-- Stats Grid -->
+<div class="dashboard-grid" style="margin-bottom: 50px;">
+    <!-- IQ -->
+    <div class="card align-center">
+        <div class="game-icon iq" style="margin-bottom: 15px;">🧠</div>
+        <div style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 5px;">
+            {{ user_stats.iq_best if user_stats.iq_best else '—' }}
+        </div>
+        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 0.05em;">BEST IQ
+        </div>
+    </div>
+
+    <!-- Word -->
+    <div class="card align-center">
+        <div class="game-icon word" style="margin-bottom: 15px;">🔤</div>
+        <div style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 5px;">
+            {{ user_stats.word_total }}
+        </div>
+        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 0.05em;">WORD
+            POINTS</div>
+    </div>
+
+    <!-- Crossword -->
+    <div class="card align-center">
+        <div class="game-icon cross" style="margin-bottom: 15px;">🧩</div>
+        <div style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 5px;">
+            {{ user_stats.cross_total }}
+        </div>
+        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 0.05em;">CROSS
+            POINTS</div>
+    </div>
+</div>
+
+<!-- Achievements -->
+<div class="card" style="margin-bottom: 40px;">
+    <h3
+        style="margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; color: white;">
+        🏆 Achievements Library
+    </h3>
+
+    <div class="achievement-grid">
+        {% for ach in all_achievements %}
+        {% set unlocked = ach.id in unlocked_map %}
+        <!-- Use lower case tier for class (e.g. 'gold') -->
+        <div class="achievement-card {{ ach.tier|lower }} {% if unlocked %}unlocked{% endif %}">
+
+            <div style="font-size: 2rem; margin-bottom: 10px;">
+                {{ ach.icon }}
+            </div>
+
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 5px;">{{ ach.title }}</div>
+
+            <div style="font-size: 0.8rem; margin-bottom: 8px; opacity: 0.8; font-style: italic; min-height: 2.4em;">
+                {{ ach.description }}
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div class="tier-badge tier-{{ ach.tier|lower }}">
+                    {{ ach.tier }}
+                </div>
+
+                {% if unlocked %}
+                <div style="font-size: 0.7rem; opacity: 0.5;">
+                    {{ unlocked_map[ach.id]['date'] }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+id,riddle_1,answer_1,riddle_2,answer_2,riddle_3,answer_3,riddle_4,answer_4,riddle_5,answer_5,questions_count,points_per_question
+1,Electronic letter,EMAIL,Shape with 8 sides,OCTAGON,Bird that cannot fly,PENGUIN,Gas we breathe,OXYGEN,Big Apple city,NEWYORK,5,10
+2,Capital of China,BEIJING,Salad green,LETTUCE,Genetic blueprint,DNA,Currency of Japan,YEN,Great Wall is here,CHINA,5,10
+3,A key-value data structure,DICTIONARY,Civil rights leader,MLK,Sausage in a bun,HOTDOG,"I shave every day, but my beard stays the same. What am I?",BARBER,Currency of Europe,EURO,5,10
+4,Ocean between US and Europe,ATLANTIC,Meat from pig,PORK,Largest ocean,PACIFIC,Animal that hops,KANGAROO,Iron superhero,IRONMAN,5,10
+5,Copy of data for safety,BACKUP,Green fruit with big pit,AVOCADO,Reptile with no legs,SNAKE,Tears causing vegetable,ONION,Meat from pig,PORK,5,10
+6,Green superhero,HULK,Birthday treat,CAKE,Opposite of brave,COWARDLY,Operating system by Microsoft,WINDOWS,Meat in a bun,BURGER,5,10
+7,Decimal number,FLOAT,Mix of blue and yellow,GREEN,Statue of Liberty is here,USA,War between North and South US,CIVIL,Color of gold,GOLD,5,10
+8,Hobbit with the ring,FRODO,Mix of red and blue,PURPLE,Opposite of strong,WEAK,Opposite of easy,DIFFICULT,Aloha state,HAWAII,5,10
+9,A collection of items in programming,LIST,Metal liquid at room temperature,MERCURY,River in London,THAMES,Animal with a long neck,GIRAFFE,A defect in a computer program,BUG,5,10
+10,Hard shell snack,TACO,True or False,BOOLEAN,"What occurs once in a minute, twice in a moment and never in one thousand years?",M,Eiffel Tower is here,FRANCE,Mix of red and yellow,ORANGE,5,10
+11,Purple flower,VIOLET,Capital of India,DELHI,Iron superhero,IRONMAN,Copy of data for safety,BACKUP,Hypertext Transfer Protocol,HTTP,5,10
+12,Black and white horse,ZEBRA,Painting on a wall,MURAL,Frozen dairy treat,ICECREAM,Operating system by Apple,MACOS,Red fruit,APPLE,5,10
+13,A collection of items in programming,LIST,Pyramids are here,EGYPT,Animal with a trunk,ELEPHANT,Ancient Egyptian ruler,PHARAOH,"I’m light as a feather, yet the strongest man can’t hold me for five minutes.",BREATH,5,10
+14,Dried leaf drink,TEA,Spinning wind storm,TORNADO,Jedi master,YODA,"You see me once in June, twice in November and not at all in May. What am I?",E,Giant wave caused by earthquake,TSUNAMI,5,10
+15,Group of lions,PRIDE,Conditional statement,IF,Capital of Spain,MADRID,I am an odd number. Take away one letter and I become even.,SEVEN,Opposite of day,NIGHT,5,10
+16,Orange vegetable,CARROT,City of canals,VENICE,What kind of band never plays music?,RUBBERBAND,Capital of France,PARIS,Midday meal,LUNCH,5,10
+17,Freezing point of water (C),ZERO,Color of blood,RED,Italian pie,PIZZA,Gas we breathe,OXYGEN,What can’t talk but will reply when spoken to?,ECHO,5,10
+18,Largest continent,ASIA,City of canals,VENICE,Which letter of the alphabet has the most water?,C,Operating system by Microsoft,WINDOWS,Season with snow,WINTER,5,10
+19,Operating system by Apple,MACOS,Animal with a trunk,ELEPHANT,Open source operating system,LINUX,Viking warrior,VIKING,Continent with Sahara,AFRICA,5,10
+20,Color of sun,YELLOW,War between North and South US,CIVIL,Great Wall is here,CHINA,What has a ring but no finger?,TELEPHONE,Statue maker,SCULPTOR,5,10
+21,Cocoa treat,CHOCOLATE,Wizard boy,POTTER,Protective barrier for a network,FIREWALL,Dark lord of the rings,SAURON,Process plants use to make food,PHOTOSYNTHESIS,5,10
+22,Longest river in the world,NILE,Capital of Spain,MADRID,King of the jungle,LION,Main grain of Asia,RICE,Meat from cow,BEEF,5,10
+23,Shape with 4 equal sides,SQUARE,Giant wave caused by earthquake,TSUNAMI,Roman god of war,MARS,A device to move the cursor,MOUSE,What can you keep after giving to someone?,WORD,5,10
+24,White flower,LILY,"What belongs to you, but other people use it more than you?",NAME,City of Angels,LOSANGELES,Japanese comic,MANGA,Copy of data for safety,BACKUP,5,10
+25,What is always coming but never arrives?,TOMORROW,Breakfast bird product,EGG,Japanese warrior,SAMURAI,What is always in front of you but can’t be seen?,FUTURE,First man on moon,ARMSTRONG,5,10
+26,Yellow flower tracking sun,SUNFLOWER,Opposite of hard,SOFT,Opposite of clean,DIRTY,What has to be broken before you can use it?,GLOWSTICK,Covert agent,SPY,5,10
+27,Black and white horse,ZEBRA,True or False,BOOLEAN,Wrote Romeo and Juliet,SHAKESPEARE,A device to move the cursor,MOUSE,What goes up when the rain comes down?,UMBRELLA,5,10
+28,What has hands but cannot clap?,CLOCK,"What has 13 hearts, but no other organs?",DECK,What gets wet while drying?,TOWEL,Season with falling leaves,AUTUMN,Morning hot drink,COFFEE,5,10
+29,Copy of data for safety,BACKUP,Jedi master,YODA,Canal in Egypt,SUEZ,"I have cities, but no houses. I have mountains, but no trees. What am I?",MAP,King of dinosaurs,TREX,5,10
+30,Main grain of Asia,RICE,Famous detective,HOLMES,Mountain range in Europe,ALPS,Starchy tuber,POTATO,"What has 13 hearts, but no other organs?",DECK,5,10
+31,Currency of Japan,YEN,Text string,STRING,Ancient Greek philosopher,PLATO,Man of steel,SUPERMAN,Sausage in a bun,HOTDOG,5,10
+32,Opposite of left,RIGHT,Largest continent,ASIA,Study of matter,CHEMISTRY,Opposite of hot,COLD,Opposite of young,OLD,5,10
+33,Opposite of war,PEACE,Seasoning pair: Salt and ...,PEPPER,A strict set of rules for data,PROTOCOL,Mix of red and blue,PURPLE,Roman god of war,MARS,5,10
+34,Green superhero,HULK,Morning hot drink,COFFEE,Animal with antlers,DEER,Birthday treat,CAKE,Amazon princess,WONDERWOMAN,5,10
+35,First US President,WASHINGTON,Season with falling leaves,AUTUMN,Italian noodle dish,PASTA,Ancient Egyptian ruler,PHARAOH,Great Wall is here,CHINA,5,10
+36,Amphibian that jumps,FROG,Largest mammal,WHALE,"I have no life, but I can die. What am I?",BATTERY,Open source operating system,LINUX,Churned cream,BUTTER,5,10
+37,Universal Resource Locator,URL,Daily bread,BREAD,Animal with antlers,DEER,Hottest season,SUMMER,Lone Star state,TEXAS,5,10
+38,Opposite of beginning,END,Protective barrier for a network,FIREWALL,Seasoning pair: Salt and ...,PEPPER,Opposite of cheap,EXPENSIVE,Sour condiment,VINEGAR,5,10
+39,Capital of China,BEIJING,Fastest bird,FALCON,Opposite of left,RIGHT,"What occurs once in a minute, twice in a moment and never in one thousand years?",M,Green superhero,HULK,5,10
+40,Indian independence leader,GANDHI,King of Camelot,ARTHUR,Tears causing vegetable,ONION,Largest continent,ASIA,Grand Canyon state,ARIZONA,5,10
+41,What invention lets you look right through a wall?,WINDOW,"What can you catch, but not throw?",COLD,Dried leaf drink,TEA,Fastest superhero,FLASH,I am taken from a mine and shut up in a wooden case. What am I?,PENCIL,5,10
+42,Capital of Japan,TOKYO,Opposite of near,FAR,Mountain range in Europe,ALPS,Color of blood,RED,Ancient city in Italy,ROME,5,10
+43,Operating system by Microsoft,WINDOWS,Capital of USA,WASHINGTON,Opposite of big,SMALL,Mix of red and yellow,ORANGE,Animal with antlers,DEER,5,10
+44,Web browser by Mozilla,FIREFOX,Natural satellite of Earth,MOON,Opposite of problem,SOLUTION,Baked sweet dough,COOKIE,Tallest mountain,EVEREST,5,10
+45,Molten rock above ground,LAVA,Opposite of rich,POOR,First man on moon,ARMSTRONG,Evening meal,DINNER,What has many keys but can’t open a single lock?,PIANO,5,10
+46,Viking warrior,VIKING,Javascript library for UIs,REACT,"What can you catch, but not throw?",COLD,Open source operating system,LINUX,Yellow condiment,MUSTARD,5,10
+47,Civil rights leader,MLK,Aloha state,HAWAII,Opposite of beginning,END,"What can you catch, but not throw?",COLD,Opposite of teacher,STUDENT,5,10
+48,Animal with a trunk,ELEPHANT,Color of the sky,BLUE,Dried grape,RAISIN,Opposite of love,HATE,City of Love,PARIS,5,10
+49,Opposite of rich,POOR,Color of gold,GOLD,Cascading Style Sheets,CSS,Italian noodle dish,PASTA,"I shave every day, but my beard stays the same. What am I?",BARBER,5,10
+50,Black and white bear,PANDA,Hottest season,SUMMER,Molten rock underground,MAGMA,Study of life,BIOLOGY,What can travel around the world while staying in a corner?,STAMP,5,10
+51,What has hands but cannot clap?,CLOCK,What goes up when the rain comes down?,UMBRELLA,Purple flower,VIOLET,A micro web framework for Python,FLASK,Discoverer of America,COLUMBUS,5,10
+52,Churned cream,BUTTER,Opposite of big,SMALL,Spinning wind storm,TORNADO,What goes up when the rain comes down?,UMBRELLA,Daily bread,BREAD,5,10
+53,Opposite of dark,LIGHT,Country shaped like a boot,ITALY,Natural disaster with shaking ground,EARTHQUAKE,"The more you take, the more you leave behind. What am I?",FOOTSTEPS,Wizard in Camelot,MERLIN,5,10
+54,Shape with 6 sides,HEXAGON,Group of lions,PRIDE,What has a ring but no finger?,TELEPHONE,Ocean between US and Europe,ATLANTIC,Opposite of smooth,ROUGH,5,10
+55,Malicious software,MALWARE,Capital of Germany,BERLIN,"The more you take, the more you leave behind. What am I?",FOOTSTEPS,Ocean between US and Europe,ATLANTIC,Largest country by area,RUSSIA,5,10
+56,River in London,THAMES,Capital of USA,WASHINGTON,Printed output device,PRINTER,Lone Star state,TEXAS,Churned cream,BUTTER,5,10
+57,Long neck dinosaur,DIPLODOCUS,Spicy vegetable,PEPPER,Island nation near Australia,NEWZEALAND,Star Wars villain,VADER,A defect in a computer program,BUG,5,10
+58,Animal that builds dams,BEAVER,Shape with 4 equal sides,SQUARE,Alcohol from grapes,WINE,Opposite of thick,THIN,Frozen dairy treat,ICECREAM,5,10
+59,Operating system by Apple,MACOS,What has a head and a tail but no body?,COIN,Canal in Panama,PANAMA,Desert in USA,NEVADA,What is full of holes but still holds water?,SPONGE,5,10
+60,Longest river in the world,NILE,Daily bread,BREAD,Eiffel Tower is here,FRANCE,Seven colors in the sky,RAINBOW,Sausage in a bun,HOTDOG,5,10
+61,Red planet,MARS,Seasoning pair: Salt and ...,PEPPER,Opposite of beautiful,UGLY,Freezing point of water (C),ZERO,Protective barrier for a network,FIREWALL,5,10
+62,Painted the Mona Lisa,DAVINCI,Capital of China,BEIJING,Opposite of full,EMPTY,King of Camelot,ARTHUR,Metal liquid at room temperature,MERCURY,5,10
+63,King of Camelot,ARTHUR,Printed output device,PRINTER,Capital of Japan,TOKYO,Musical with singing,OPERA,Opposite of beautiful,UGLY,5,10
+64,Closest star to Earth,SUN,Windy City,CHICAGO,Sword in the stone,EXCALIBUR,Gas we breathe,OXYGEN,Shape like an egg,OVAL,5,10
+65,Open source operating system,LINUX,Hypertext Transfer Protocol,HTTP,Opposite of hero,VILLAIN,"The more you take, the more you leave behind. What am I?",FOOTSTEPS,Curded milk,CHEESE,5,10
+66,Copy of data for safety,BACKUP,Hardest natural substance,DIAMOND,Baked sweet dough,COOKIE,Cascading Style Sheets,CSS,Universal Resource Locator,URL,5,10
+67,Queen of Egypt,CLEOPATRA,I am an odd number. Take away one letter and I become even.,SEVEN,Opposite of loud,QUIET,Wine ingredient,GRAPE,A defect in a computer program,BUG,5,10
+68,Northernmost point,NORTHPOLE,Capital of Germany,BERLIN,Opposite of master,SERVANT,River in Paris,SEINE,Purple flower,VIOLET,5,10
+69,Shape with 6 sides,HEXAGON,"What belongs to you, but other people use it more than you?",NAME,Color of night,BLACK,"What has 13 hearts, but no other organs?",DECK,Natural satellite of Earth,MOON,5,10
+70,Desert in USA,NEVADA,What has a head and a tail but no body?,COIN,What is full of holes but still holds water?,SPONGE,Tree with acorns,OAK,Mountain range in Europe,ALPS,5,10
+71,Mexican wrap,BURRITO,Web browser by Mozilla,FIREFOX,What word is spelled wrong in the dictionary?,WRONG,Famous detective,HOLMES,Indian independence leader,GANDHI,5,10
+72,Social media giant owned by Meta,FACEBOOK,Study of motion and energy,PHYSICS,Loop that repeats forever,INFINITE,River in Paris,SEINE,Bird that cannot fly,PENGUIN,5,10
+73,What is full of holes but still holds water?,SPONGE,"What belongs to you, but other people use it more than you?",NAME,Mountain range in Europe,ALPS,Opposite of master,SERVANT,Midday meal,LUNCH,5,10
+74,Purple flower,VIOLET,French military leader,NAPOLEON,Electric spark in sky,LIGHTNING,Opposite of full,EMPTY,Daily bread,BREAD,5,10
+75,Dried leaf drink,TEA,Opposite of war,PEACE,Orange citrus fruit,ORANGE,Land of the Rising Sun,JAPAN,Color of grass,GREEN,5,10
+76,City of canals,VENICE,Animal with a long neck,GIRAFFE,Wizard in Camelot,MERLIN,Wizard boy,POTTER,Lone Star state,TEXAS,5,10
+77,Country shaped like a boot,ITALY,Copy of data for safety,BACKUP,Windy City,CHICAGO,Grand Canyon state,ARIZONA,Freezing point of water (C),ZERO,5,10
+78,Group of lions,PRIDE,Evening meal,DINNER,Insect that spins webs,SPIDER,Superhero spider,SPIDERMAN,Javascript library for UIs,REACT,5,10
+79,River in Paris,SEINE,Animal that builds dams,BEAVER,Long neck dinosaur,DIPLODOCUS,Christmans tree type,PINE,Capital of France,PARIS,5,10
+80,Meat from cow,BEEF,A defect in a computer program,BUG,Green superhero,HULK,"I’m tall when I’m young, and I’m short when I’m old.",CANDLE,Japanese comic,MANGA,5,10
+81,Green fruit with big pit,AVOCADO,Color of snow,WHITE,What can you keep after giving to someone?,WORD,Baked sweet dough,COOKIE,Opposite of wide,NARROW,5,10
+82,Social media giant owned by Meta,FACEBOOK,Opposite of dark,LIGHT,Ancient Greek philosopher,PLATO,I am taken from a mine and shut up in a wooden case. What am I?,PENCIL,Natural disaster with shaking ground,EARTHQUAKE,5,10
+83,Mix of red and yellow,ORANGE,Baked sweet dough,COOKIE,Opposite of wide,NARROW,Malicious software,MALWARE,Black and white bear,PANDA,5,10
+84,Molten rock above ground,LAVA,Opposite of high,LOW,Mix of blue and yellow,GREEN,I have a head and a tail that will never meet. What am I?,COIN,Hobbit with the ring,FRODO,5,10
+85,Decimal number,FLOAT,Wizard boy,POTTER,What has a ring but no finger?,TELEPHONE,King of Camelot,ARTHUR,South African leader,MANDELA,5,10
+86,Main grain of Asia,RICE,Famous tower in Pisa,LEANING,Covert agent,SPY,"What has a thumb and four fingers, but is not a hand?",GLOVE,"I have no life, but I can die. What am I?",BATTERY,5,10
+87,Fizzy drink,SODA,Viking warrior,VIKING,First man on moon,ARMSTRONG,"What can you break, even if you never pick it up or touch it?",PROMISE,Starchy tuber,POTATO,5,10
+88,Theory of relativity scientist,EINSTEIN,Color of grass,GREEN,Process plants use to make food,PHOTOSYNTHESIS,Capital of India,DELHI,Universal Resource Locator,URL,5,10
+89,"What occurs once in a minute, twice in a moment and never in one thousand years?",M,Imaginary line around the middle of Earth,EQUATOR,Famous detective,HOLMES,Sour yellow fruit,LEMON,Tears causing vegetable,ONION,5,10
+90,Black and white bear,PANDA,Amazon princess,WONDERWOMAN,Color of metal,SILVER,Color of sun,YELLOW,Largest planet,JUPITER,5,10
+91,Painted the Mona Lisa,DAVINCI,Christmans tree type,PINE,Actor on stage,PERFORMER,Covert agent,SPY,Baby cat,KITTEN,5,10
+92,Opposite of smart,STUPID,Opposite of fast,SLOW,Opposite of wet,DRY,Frozen dairy treat,ICECREAM,Animal with a trunk,ELEPHANT,5,10
+93,Red fruit,APPLE,Giant wave caused by earthquake,TSUNAMI,"I have cities, but no houses. I have mountains, but no trees. What am I?",MAP,What goes up when the rain comes down?,UMBRELLA,Lone Star state,TEXAS,5,10
+94,Animal that sleeps upside down,BAT,Island nation near Australia,NEWZEALAND,Whole number,INTEGER,Spinning wind storm,TORNADO,Mexican wrap,BURRITO,5,10
+95,Opposite of heavy,LIGHT,Baked sweet dough,COOKIE,"What comes once in a minute, twice in a moment, never in 1000 years?",M,Baby dog,PUPPY,Printed output device,PRINTER,5,10
+96,City of Love,PARIS,A strict set of rules for data,PROTOCOL,Opposite of hero,VILLAIN,Desert in USA,NEVADA,Opposite of dark,LIGHT,5,10
+97,A strict set of rules for data,PROTOCOL,I am an odd number. Take away one letter and I become even.,SEVEN,Continent with Sahara,AFRICA,First US President,WASHINGTON,Tree with acorns,OAK,5,10
+98,What has a ring but no finger?,TELEPHONE,What has a head and a tail but no body?,COIN,Planet with rings,SATURN,Morning hot drink,COFFEE,Capital of India,DELHI,5,10
+99,"What has legs, but cannot walk?",CHAIR,Sweet course,DESSERT,Malicious software,MALWARE,Platform for version control,GITHUB,Capital of Spain,MADRID,5,10
+100,Civil rights leader,MLK,Opposite of clean,DIRTY,Currency of USA,DOLLAR,What word is spelled wrong in the dictionary?,WRONG,War between North and South US,CIVIL,5,10
+101,Indian independence leader,GANDHI,True or False,BOOLEAN,Canal in Egypt,SUEZ,Platform for version control,GITHUB,Currency of Europe,EURO,5,10
+102,Amphibian that jumps,FROG,Study of matter,CHEMISTRY,Roman god of war,MARS,Capital of Spain,MADRID,Opposite of clean,DIRTY,5,10
+103,Famous detective,HOLMES,Opposite of smart,STUPID,Color of night,BLACK,Canal in Panama,PANAMA,Seven colors in the sky,RAINBOW,5,10
+104,I have keys but no locks. I have space but no room. What am I?,KEYBOARD,Hypertext Transfer Protocol,HTTP,Which letter of the alphabet has the most water?,C,Midday meal,LUNCH,Opposite of big,SMALL,5,10
+105,Tallest tree,REDWOOD,"What begins with T, ends with T and has T in it?",TEAPOT,Dried leaf drink,TEA,What invention lets you look right through a wall?,WINDOW,Closest star to Earth,SUN,5,10
+106,Eiffel Tower is here,FRANCE,Opposite of deep,SHALLOW,What kind of band never plays music?,RUBBERBAND,Animal with a long neck,GIRAFFE,Small portable storage device,USB,5,10
+107,Country bordering US to the south,MEXICO,Mix of black and white,GREY,Taj Mahal is here,INDIA,Opposite of happy,SAD,Baby dog,PUPPY,5,10
+108,Shape with 6 sides,HEXAGON,South African leader,MANDELA,Tree with acorns,OAK,Study of matter,CHEMISTRY,Cascading Style Sheets,CSS,5,10
+109,Hard shell snack,TACO,God of the sea,POSEIDON,Actor on stage,PERFORMER,Green fruit with big pit,AVOCADO,Protective barrier for a network,FIREWALL,5,10
+110,Continent with Sahara,AFRICA,Salad green,LETTUCE,Cow drink,MILK,Green fruit with big pit,AVOCADO,Painting on a wall,MURAL,5,10
+111,Green superhero,HULK,Musical with singing,OPERA,Statue maker,SCULPTOR,Opposite of up,DOWN,Opposite of question,ANSWER,5,10
+112,Process of finding and fixing bugs,DEBUGGING,Meat from pig,PORK,What has hands but cannot clap?,CLOCK,God of thunder hero,THOR,City of Angels,LOSANGELES,5,10
+113,Opposite of young,OLD,Red fruit,APPLE,Long neck dinosaur,DIPLODOCUS,Measurement of heat,TEMPERATURE,Opposite of left,RIGHT,5,10
+114,Japanese comic,MANGA,French military leader,NAPOLEON,Color of grass,GREEN,Christmans tree type,PINE,"What belongs to you, but other people use it more than you?",NAME,5,10
+115,Gas plants need,CO2,"I have branches, but no fruit, trunk or leaves. What am I?",BANK,"What can you catch, but not throw?",COLD,Sword in the stone,EXCALIBUR,Opposite of friend,ENEMY,5,10
+116,Opposite of rich,POOR,What can travel around the world while staying in a corner?,STAMP,Yellow condiment,MUSTARD,Purple flower,VIOLET,"You see me once in June, twice in November and not at all in May. What am I?",E,5,10
+117,Ocean between US and Europe,ATLANTIC,What has to be broken before you can use it?,EGG,Red planet,MARS,Currency of Europe,EURO,What can’t talk but will reply when spoken to?,ECHO,5,10
+118,Baked sweet dough,COOKIE,Sausage in a bun,HOTDOG,Season after winter,SPRING,Writer of books,AUTHOR,Animal with a trunk,ELEPHANT,5,10
+119,"What has 13 hearts, but no other organs?",DECK,Big Apple city,NEWYORK,Yellow curved fruit,BANANA,Opposite of teacher,STUDENT,I have keys but no locks. I have space but no room. What am I?,KEYBOARD,5,10
+120,A widely used database language,SQL,Long neck dinosaur,DIPLODOCUS,Freezing point of water (C),ZERO,Green superhero,HULK,French military leader,NAPOLEON,5,10
+121,"What has one eye, but can’t see?",NEEDLE,Sausage in a bun,HOTDOG,Hottest season,SUMMER,Iron superhero,IRONMAN,Web browser by Google,CHROME,5,10
+122,Music composer,COMPOSER,Superhero bat,BATMAN,Curded milk,CHEESE,"What runs all around a backyard, yet never moves?",FENCE,Opposite of master,SERVANT,5,10
+123,Planet with rings,SATURN,What has a head and a tail but no body?,COIN,Canal in Panama,PANAMA,Wireless local area network,WIFI,Big Apple city,NEWYORK,5,10
+124,Basic unit of life,CELL,Musical with singing,OPERA,Great Wall is here,CHINA,"What occurs once in a minute, twice in a moment and never in one thousand years?",M,Opposite of left,RIGHT,5,10
+125,Island nation near Australia,NEWZEALAND,Land of the Rising Sun,JAPAN,Viking warrior,VIKING,Man of steel,SUPERMAN,Conditional statement,IF,5,10
+126,Opposite of full,EMPTY,Group of fish,SCHOOL,A micro web framework for Python,FLASK,Canal in Egypt,SUEZ,Opposite of war,PEACE,5,10
+127,Opposite of fast,SLOW,Opposite of loud,QUIET,Taj Mahal is here,INDIA,What has many keys but can’t open a single lock?,PIANO,I am an odd number. Take away one letter and I become even.,SEVEN,5,10
+128,Shape like an egg,OVAL,What is always coming but never arrives?,TOMORROW,Northernmost point,NORTHPOLE,Wireless local area network,WIFI,Shape with 3 sides,TRIANGLE,5,10
+129,Spicy powder,CHILI,Famous tower in Pisa,LEANING,Social media giant owned by Meta,FACEBOOK,Opposite of big,SMALL,Morning hot drink,COFFEE,5,10
+130,"What can you catch, but not throw?",COLD,Fastest bird,FALCON,Season with falling leaves,AUTUMN,Freezing point of water (C),ZERO,Musical with singing,OPERA,5,10
+131,Bird that mimics speech,PARROT,What has many keys but can’t open a single lock?,PIANO,Actor on stage,PERFORMER,"I have cities, but no houses. I have mountains, but no trees. What am I?",MAP,Imaginary line around the middle of Earth,EQUATOR,5,10
+132,Famous tower in Pisa,LEANING,Hobbit with the ring,FRODO,Opposite of question,ANSWER,Ancient Egyptian ruler,PHARAOH,Operating system by Microsoft,WINDOWS,5,10
+133,Actor on stage,PERFORMER,Alcohol from grain,BEER,Ship that hit an iceberg,TITANIC,"You see me once in June, twice in November and not at all in May. What am I?",E,Great Wall is here,CHINA,5,10
+134,A set of instructions to solve a problem,ALGORITHM,Standard markup language for web pages,HTML,Sour condiment,VINEGAR,Secure version of HTTP,HTTPS,Season with falling leaves,AUTUMN,5,10
+135,King of the jungle,LION,Mix of black and white,GREY,Molten rock above ground,LAVA,What is always coming but never arrives?,TOMORROW,Measurement of heat,TEMPERATURE,5,10
+136,River in Paris,SEINE,Ancient city in Italy,ROME,Shape with 5 sides,PENTAGON,Boiling point of water (C),HUNDRED,H2O,WATER,5,10
+137,Shape with 5 sides,PENTAGON,Country shaped like a boot,ITALY,Operating system by Apple,MACOS,A device to move the cursor,MOUSE,Opposite of easy,DIFFICULT,5,10
+138,Liquid essential for life,WATER,What month of the year has 28 days?,ALL,What is full of holes but still holds water?,SPONGE,White flower,LILY,A reusable block of code,FUNCTION,5,10
+139,Copy of data for safety,BACKUP,A collection of items in programming,LIST,"What has 13 hearts, but no other organs?",DECK,Sweet course,DESSERT,Lone Star state,TEXAS,5,10
+140,Japanese comic,MANGA,Social media giant owned by Meta,FACEBOOK,Painting on a wall,MURAL,"What has legs, but cannot walk?",CHAIR,Operating system by Apple,MACOS,5,10
+141,Input device with keys,KEYBOARD,I am taken from a mine and shut up in a wooden case. What am I?,PENCIL,Japanese warrior,SAMURAI,Wizard boy,POTTER,Wireless local area network,WIFI,5,10
+142,King of dinosaurs,TREX,True or False,BOOLEAN,Tallest tree,REDWOOD,Red planet,MARS,A strict set of rules for data,PROTOCOL,5,10
+143,Opposite of day,NIGHT,Opposite of win,LOSE,What has a ring but no finger?,TELEPHONE,Bird that cannot fly,PENGUIN,Capital of USA,WASHINGTON,5,10
+144,What has a ring but no finger?,TELEPHONE,Amphibian that jumps,FROG,Sour yellow fruit,LEMON,What has a neck but no head?,BOTTLE,Meat from cow,BEEF,5,10
+145,Opposite of strong,WEAK,Red fruit,APPLE,What has hands but cannot clap?,CLOCK,Baby dog,PUPPY,Ancient city in Italy,ROME,5,10
+146,Input device with keys,KEYBOARD,Malicious software,MALWARE,Mexican wrap,BURRITO,Boiling point of water (C),HUNDRED,What has a neck but no head?,BOTTLE,5,10
+147,"What occurs once in a minute, twice in a moment and never in one thousand years?",M,Capital of UK,LONDON,Largest ocean,PACIFIC,An instance of a class,OBJECT,Genetic blueprint,DNA,5,10
+148,Opposite of love,HATE,Wrote Romeo and Juliet,SHAKESPEARE,Opposite of hard,SOFT,Study of life,BIOLOGY,Morning meal,BREAKFAST,5,10
+149,Opposite of day,NIGHT,Opposite of dark,LIGHT,Decimal number,FLOAT,Mountain range in Asia,HIMALAYAS,Black and white bear,PANDA,5,10
+150,Color of the sky,BLUE,Opposite of young,OLD,Man of steel,SUPERMAN,Theory of evolution scientist,DARWIN,Opposite of wet,DRY,5,10

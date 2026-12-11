@@ -1,0 +1,207 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+
+
+<div style="max-width: 800px; margin: 0 auto;">
+
+    <!-- RESULT SUMMARY -->
+    <div class="result-card">
+        {% if game_type == 'IQ Test' %}
+        <div style="font-size: 4rem; margin-bottom: 10px;">🧠</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 5px; color: white;">IQ Analysis Complete</h1>
+        <p style="color: rgba(255,255,255,0.7);">Logic assessment finalized.</p>
+        {% elif game_type == 'Word Quiz' %}
+        <div style="font-size: 4rem; margin-bottom: 10px;">🔤</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 5px; color: white;">Vocabulary Result</h1>
+        <p style="color: rgba(255,255,255,0.7);">Word power measured.</p>
+        {% elif game_type == 'Crossword' %}
+        <div style="font-size: 4rem; margin-bottom: 10px;">🧩</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 5px; color: white;">Riddle Solved</h1>
+        <p style="color: rgba(255,255,255,0.7);">Puzzle status updated.</p>
+        {% elif game_type == 'Memory Match' %}
+        <div style="font-size: 4rem; margin-bottom: 10px;">🧠</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 5px; color: white;">Memory Master</h1>
+        <p style="color: rgba(255,255,255,0.7);">Great recall skills!</p>
+        {% elif game_type == 'Speed Typer' %}
+        <div style="font-size: 4rem; margin-bottom: 10px;">⚡</div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 5px; color: white;">Speed Demon</h1>
+        <p style="color: rgba(255,255,255,0.7);">Typing skills verified.</p>
+        {% endif %}
+
+        <div style="margin: 30px 0;">
+            <div
+                style="font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.6); margin-bottom: 10px;">
+                Your Score</div>
+            <div
+                style="font-size: 5rem; font-weight: 800; line-height: 1; background: linear-gradient(135deg, #fff, #fbcfe8); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                {{ score }}
+            </div>
+        </div>
+
+        {% if achievements %}
+        <div
+            style="margin: 30px 0; background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 12px; padding: 20px; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <div
+                style="color: #ffd700; font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">
+                🏆 Achievement Unlocked!</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                {% for ach_title in achievements %}
+                <div
+                    style="background: rgba(255, 215, 0, 0.2); border: 1px solid rgba(255, 215, 0, 0.4); padding: 12px 24px; border-radius: 99px; color: white; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    {{ ach_title }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <style>
+            @keyframes popIn {
+                0% {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        </style>
+        {% endif %}
+
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary"
+                style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">Dashboard</a>
+
+            {% if game_type == 'IQ Test' %}
+            <a href="{{ url_for('game_iq') }}" class="btn btn-primary">Try Again</a>
+            {% elif game_type == 'Word Quiz' %}
+            <a href="{{ url_for('game_word') }}" class="btn btn-primary">Play Again</a>
+            {% elif game_type == 'Crossword' %}
+            <a href="{{ url_for('game_crossword') }}" class="btn btn-primary">Next Riddle</a>
+            {% elif game_type == 'Memory Match' %}
+            <a href="{{ url_for('game_memory') }}" class="btn btn-primary">Play Again</a>
+            {% elif game_type == 'Speed Typer' %}
+            <a href="{{ url_for('game_typer') }}" class="btn btn-primary">Type Again</a>
+            {% endif %}
+        </div>
+
+        <!-- Detailed Results (IQ Only) -->
+        {% if detailed_results %}
+        <div style="margin-top: 40px; text-align: left;">
+            <h3 style="text-align: center; margin-bottom: 20px;">Detailed Breakdown</h3>
+            <div style="display: grid; gap: 16px;">
+                {% for res in detailed_results %}
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; border-left: 4px solid {% if res.is_correct %}#34d399{% else %}#f87171{% endif %};">
+                    <div style="font-weight: 600; font-size: 1.1rem; margin-bottom: 8px;">{{ res.question }}</div>
+
+                    <div style="font-size: 0.95rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 5px;">
+                            <span style="color: rgba(255,255,255,0.6);">Your Answer:</span>
+                            <span
+                                style="font-weight: 700; text-align: right; color: {% if res.is_correct %}#34d399{% else %}#f87171{% endif %};">
+                                {{ res.user_answer }}
+                            </span>
+                        </div>
+
+                        {% if not res.is_correct %}
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: start; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 5px; margin-top: 5px;">
+                            <span style="color: rgba(255,255,255,0.6);">Correct:</span>
+                            <span style="font-weight: 700; text-align: right; color: #34d399;">
+                                {{ res.correct_answer }}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="leaderboard-container">
+        <h3 style="color: white; text-align: center; margin-bottom: 20px; font-size: 1.5rem;">🏆 Top Performers</h3>
+
+        <div
+            style="background: rgba(0,0,0,0.2); backdrop-filter: blur(12px); border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,0.05);">
+            {% if leaderboard %}
+            {% for row in leaderboard %}
+            <div class="glass-row">
+                <div style="display: flex; align-items: center;">
+                    <!-- Rank Badge Logic -->
+                    {% set rank_class = 'rank-other' %}
+                    {% if loop.index == 1 %}{% set rank_class = 'rank-1' %}
+                    {% elif loop.index == 2 %}{% set rank_class = 'rank-2' %}
+                    {% elif loop.index == 3 %}{% set rank_class = 'rank-3' %}
+                    {% endif %}
+
+                    <span class="rank-badge {{ rank_class }}">{{ loop.index }}</span>
+
+                    <span style="color: white; font-weight: 600; font-size: 1.1rem;">{{ row.username }}</span>
+                    {% if row.username == user %}
+                    <span
+                        style="margin-left: 10px; font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: rgba(255,255,255,0.6);">(
+                        You )</span>
+                    {% endif %}
+                </div>
+                <div style="font-weight: 800; color: var(--accent-iq); font-size: 1.2rem;">{{ row.score }}</div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div style="text-align: center; padding: 20px; color: rgba(255,255,255,0.5);">No scores yet. Be the first!
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <style>
+        .rank-badge {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .rank-1 {
+            background: #ffd700;
+            box-shadow: 0 0 10px #ffd700;
+            color: #333;
+        }
+
+        .rank-2 {
+            background: #c0c0c0;
+            color: #333;
+        }
+
+        .rank-3 {
+            background: #cd7f32;
+        }
+
+        .rank-other {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-row:last-child {
+            border-bottom: none;
+        }
+    </style>
+
+    {% endblock %}

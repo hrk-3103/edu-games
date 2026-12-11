@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="login-container">
+    <!-- Left: Big Logo & Subtitle -->
+    <div class="login-hero">
+        <h1>EduGames</h1>
+        <p>Learn and Play</p>
+    </div>
+
+    <!-- Right: Login Form Block -->
+    <div class="login-form-wrapper">
+        <div class="card" style="padding: 40px; box-shadow: var(--shadow-lg);">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="margin-bottom: 5px;">Welcome Back!</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Please sign in to continue.</p>
+            </div>
+
+            <form method="POST">
+                <div style="margin-bottom: 20px;">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="johndoe" required>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 16px; font-size: 1.1rem;">Sign In</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 25px; font-size: 0.9rem;">
+                <p style="color: var(--text-muted);">New here? <a href="{{ url_for('register') }}"
+                        style="color: var(--primary); font-weight: 700;">Create an Account</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

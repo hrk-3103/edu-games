@@ -1,0 +1,202 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <div class="game-icon"
+            style="background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%); margin: 0 auto 15px;">⚡</div>
+        <h2 style="color: var(--text-main);">Speed Typer</h2>
+        <p style="color: var(--text-muted);">Type the falling words before they hit the lava!</p>
+        <div style="font-size: 1.2rem; font-weight: bold; margin-top: 10px;">
+            Score: <span id="score">0</span>
+        </div>
+    </div>
+
+    <!-- Game Area -->
+    <div id="gameContainer"
+        style="position: relative; height: 500px; border: 2px solid var(--border-card); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,0.3);">
+        <div id="wordsArea" style="width: 100%; height: 100%;"></div>
+
+        <!-- Danger Zone -->
+        <div
+            style="position: absolute; bottom: 0; width: 100%; height: 10px; background: red; box-shadow: 0 0 20px red;">
+        </div>
+    </div>
+
+    <!-- Input -->
+    <div style="max-width: 400px; margin: 20px auto;">
+        <input type="text" id="typeInput" class="form-control" placeholder="Type here..." autocomplete="off" autofocus
+            style="text-align: center; font-size: 1.5rem; letter-spacing: 2px;">
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverOverlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; flex-direction: column;">
+        <div class="card"
+            style="max-width: 400px; text-align: center; background: var(--bg-card); backdrop-filter: blur(20px);">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">🔥</h1>
+            <h2>Game Over</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary" style="margin-top: 10px;">Back to
+                Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .falling-word {
+        position: absolute;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 4px 10px;
+        border-radius: 4px;
+        transition: top 0.1s linear;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .falling-word.highlight {
+        color: #00ff00;
+        border-color: #00ff00;
+        box-shadow: 0 0 10px #00ff00;
+        z-index: 10;
+        background: rgba(0, 100, 0, 0.7);
+    }
+</style>
+
+<script>
+    const WORDS = {{ data | tojson }};
+
+    const gameContainer = document.getElementById('gameContainer');
+    const typeInput = document.getElementById('typeInput');
+    const scoreDisplay = document.getElementById('score');
+
+    let score = 0;
+    let gameActive = true;
+    let spawnRate = 2000;
+    let fallSpeed = 1.5; // px per tick
+
+    // State
+    let activeWords = []; // { el: DOMElement, text: string, y: number, x: number }
+
+    function spawnWord() {
+        if (!gameActive) return;
+
+        const text = WORDS[Math.floor(Math.random() * WORDS.length)];
+        const el = document.createElement('div');
+        el.classList.add('falling-word');
+        el.innerText = text;
+
+        // Random X position
+        const maxX = gameContainer.clientWidth - 100;
+        const x = Math.random() * maxX;
+
+        el.style.left = x + 'px';
+        el.style.top = '0px';
+
+        gameContainer.appendChild(el);
+
+        activeWords.push({ el, text, x, y: 0 });
+
+        // Inc difficulty based on time/score
+        // Every 5 words? 
+        // Logic moved to gameLoop or specific interval
+
+        setTimeout(spawnWord, spawnRate);
+    }
+
+    function gameLoop() {
+        if (!gameActive) return;
+
+        const containerHeight = gameContainer.clientHeight;
+
+        // Increase difficulty over time
+        // Increase speed by 0.001 every tick? Or just set frames.
+        // Let's do a simple ramp based on score
+        let difficultyMultiplier = 1 + (score / 500); // 500 score = 2x speed
+        let currentSpeed = fallSpeed * difficultyMultiplier;
+
+        // Update positions
+        activeWords.forEach((obj, index) => {
+            obj.y += currentSpeed;
+            obj.el.style.top = obj.y + 'px';
+
+            // Check Collision
+            if (obj.y > containerHeight - 30) {
+                gameOver();
+            }
+        });
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    function gameOver() {
+        gameActive = false;
+        // document.getElementById('finalScore').innerText = score;
+        // document.getElementById('gameOverOverlay').style.display = 'flex';
+        typeInput.blur();
+
+        // Submit Score and Redirect
+        fetch('/game/typer', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ score: score })
+        }).then(() => {
+            window.location.href = "{{ url_for('game_result', game_slug='typer') }}";
+        });
+    }
+
+    // Input Handling
+    typeInput.addEventListener('input', (e) => {
+        const val = e.target.value.toUpperCase().trim();
+
+        // Check for match
+        const matchIndex = activeWords.findIndex(w => w.text === val);
+
+        if (matchIndex !== -1) {
+            // Match found!
+            const wordObj = activeWords[matchIndex];
+
+            // Remove DOM
+            wordObj.el.remove();
+
+            // Remove from array
+            activeWords.splice(matchIndex, 1);
+
+            // Score + Clear Input
+            score += 10;
+            scoreDisplay.innerText = score;
+            e.target.value = '';
+
+            // Visual feedback on Input?
+            e.target.style.borderColor = '#00ff00';
+            setTimeout(() => e.target.style.borderColor = '', 200);
+        } else {
+            // Partial Highlight (Optional)
+            activeWords.forEach(w => {
+                if (w.text.startsWith(val)) {
+                    w.el.classList.add('highlight');
+                } else {
+                    w.el.classList.remove('highlight');
+                }
+            });
+        }
+    });
+
+    // Prevent space from staying in input if typo
+    typeInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            e.target.value = ''; // Clear on space/enter if not matched
+        }
+    });
+
+    // Start
+    setTimeout(spawnWord, 500);
+    requestAnimationFrame(gameLoop);
+
+</script>
+
+{% endblock %}

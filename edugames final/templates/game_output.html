@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card align-center">
+    <div class="game-icon" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">🔮</div>
+    <h2>Output Oracle</h2>
+    <p>Predict the output of the Python code below.</p>
+
+    {% if not data %}
+    <div class="alert error">No questions available. Please contact admin.</div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back</a>
+    {% else %}
+
+    <div id="game-container" style="max-width: 600px; margin: 0 auto; text-align: left;">
+        <!-- Javascript will render questions here -->
+    </div>
+
+    <div id="end-screen" style="display: none; text-align: center; margin-top: 30px;">
+        <h3>Oracle Has Spoken!</h3>
+        <p>Your Score: <span id="final-score">0</span> / <span id="max-score">0</span></p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Return to Dashboard</a>
+    </div>
+
+    <script type="application/json" id="questions-data">
+        {{ data | tojson | safe }}
+    </script>
+    <script>
+        const questions = JSON.parse(document.getElementById('questions-data').textContent);
+        let currentIndex = 0;
+        let score = 0;
+
+        function renderQuestion() {
+            if (currentIndex >= questions.length) {
+                finishGame();
+                return;
+            }
+
+            const q = questions[currentIndex];
+            const container = document.getElementById('game-container');
+
+            container.innerHTML = `
+                <div style="background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-family: monospace; color: #a5b4fc; white-space: pre-wrap;">${q.code || q.question_text || 'print("Hello")'}</div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label>What is the output?</label>
+                    <input type="text" id="oracle-input" placeholder="Type output..." autocomplete="off">
+                </div>
+                
+                <button class="btn btn-primary" onclick="submitAnswer()">Predict</button>
+                <div id="feedback" style="margin-top: 10px; min-height: 20px;"></div>
+                <div style="margin-top: 20px; text-align: right; color: var(--text-muted); font-size: 0.9rem;">
+                    Question ${currentIndex + 1} of ${questions.length}
+                </div>
+            `;
+
+            document.getElementById('oracle-input').focus();
+
+            // Re-bind enter key
+            document.getElementById('oracle-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') submitAnswer();
+            });
+        }
+
+        function submitAnswer() {
+            const input = document.getElementById('oracle-input').value.trim();
+            const correct = (questions[currentIndex].answer || questions[currentIndex].output || '').trim();
+
+            if (input.toLowerCase() === correct.toLowerCase()) {
+                score += 10;
+                document.getElementById('feedback').innerHTML = '<span style="color: #34d399">Correct! The threads align.</span>';
+            } else {
+                // Escape HTML for safe display (e.g. <class 'int'>)
+                const safeCorrect = correct.replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+                document.getElementById('feedback').innerHTML = `<span style="color: #f87171">Incorrect. The truth was: ${safeCorrect}</span>`;
+            }
+
+            setTimeout(() => {
+                currentIndex++;
+                renderQuestion();
+            }, 1500);
+        }
+
+        function finishGame() {
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('end-screen').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('max-score').innerText = questions.length * 10;
+
+            // Save
+            fetch('{{ url_for("game_output") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ score: score })
+            });
+        }
+
+        renderQuestion();
+    </script>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+
+<div style="max-width: 700px; margin: 0 auto; text-align: center;">
+    <div class="game-icon word"
+        style="margin: 0 auto 20px auto; width: 80px; height: 80px; font-size: 2.5rem; border-radius: 24px;">🔤</div>
+
+    {% if question_num is defined and total_questions is defined %}
+    <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+        <span class="alert info"
+            style="margin: 0; padding: 8px 16px; font-size: 0.9rem; background: var(--bg-body); color: var(--text-muted);">
+            Question {{ question_num + 1 }} / {{ total_questions }}
+        </span>
+        <span class="alert info"
+            style="margin: 0; padding: 8px 16px; font-size: 0.9rem; background: var(--accent-word-bg); color: var(--accent-word);">
+            Score: {{ current_score }}
+        </span>
+    </div>
+    {% endif %}
+
+    <div class="card" style="padding: 50px 40px; text-align: center;">
+        <h4
+            style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 15px;">
+            Hint</h4>
+        <h2 style="font-size: 1.8rem; margin-bottom: 20px; font-weight: 500; color: var(--text-main);">"{{ hint }}"</h2>
+
+        <div style="margin-bottom: 40px;">
+            <p
+                style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;">
+                Scrambled Hint</p>
+            <h3
+                style="font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: 8px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);">
+                {{ scrambled_word }}
+            </h3>
+        </div>
+
+        <form method="POST" style="max-width: 400px; margin: 0 auto;">
+            <input type="text" name="guess" class="game-input" placeholder="TYPE YOUR GUESS" autofocus required
+                autocomplete="off">
+            <button class="btn btn-primary"
+                style="width: 100%; background: var(--accent-word); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);">
+                Check Answer
+            </button>
+        </form>
+    </div>
+
+    <!-- Wrong Answer Modal -->
+    {% with messages = get_flashed_messages(category_filter=['wrong_answer_modal']) %}
+    {% if messages %}
+    <div class="modal-overlay" id="wrongModal">
+        <div class="custom-modal">
+            <div style="font-size: 3rem; margin-bottom: 15px;">❌</div>
+            <h3 class="modal-title">Oops! Wrong Answer</h3>
+            <p style="color: var(--text-muted);">The correct answer was:</p>
+            <div class="modal-answer">{{ messages[0] }}</div>
+            <button onclick="document.getElementById('wrongModal').remove()" class="btn btn-primary"
+                style="width: 100%;">
+                Continue
+            </button>
+        </div>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('dashboard') }}"
+            style="color: var(--text-muted); font-size: 0.9rem; transition: color 0.2s;">Give Up</a>
+    </div>
+</div>
+
+{% endblock %}

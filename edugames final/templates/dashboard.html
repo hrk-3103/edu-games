@@ -1,0 +1,237 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div style="text-align: center; margin-bottom: 60px;">
+    <h1 style="font-size: 3rem; margin-bottom: 10px;">Hello, {{ user }} {% if user.lower() == 'prince' %}❤️{% else
+        %}👋{% endif %}</h1>
+    <p style="color: var(--text-muted); font-size: 1.2rem;">Ready to expand your mind today?</p>
+</div>
+
+<div class="dashboard-grid">
+
+    <!-- IQ Test -->
+    <div class="card">
+        <div class="game-icon iq">🧠</div>
+        <h3>IQ Test</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Challenge your logical reasoning with adaptive
+            questions.</p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_iq') }}" class="btn btn-primary"
+                style="width: 100%; background: var(--accent-iq); justify-content: center;">Start Challenge</a>
+        </div>
+    </div>
+
+    <!-- Word Quiz -->
+    <div class="card">
+        <div class="game-icon word">🔤</div>
+        <h3>Word Quiz</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Guess the word from hints. Expand your vocabulary.
+        </p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_word') }}" class="btn btn-primary"
+                style="width: 100%; background: var(--accent-word); justify-content: center;">Start Quiz</a>
+        </div>
+    </div>
+
+    <!-- Crossword -->
+    <div class="card">
+        <div class="game-icon cross">🧩</div>
+        <h3>Crossword</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Solve riddles and find hidden answers.</p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_crossword') }}" class="btn btn-primary"
+                style="width: 100%; background: var(--accent-cross); justify-content: center;">Start Puzzle</a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="dashboard-grid">
+    <!-- Memory Match -->
+    <div class="card">
+        <div class="game-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🧠</div>
+        <h3>Memory Match</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Test your memory by matching related concepts.</p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_memory') }}" class="btn btn-primary"
+                style="width: 100%; background: #f5576c; justify-content: center;">Start Memory</a>
+        </div>
+    </div>
+
+    <!-- Speed Typer -->
+    <div class="card">
+        <div class="game-icon" style="background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);">⚡</div>
+        <h3>Speed Typer</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Type syntax against the clock. Don't let code drop!
+        </p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_typer') }}" class="btn btn-primary"
+                style="width: 100%; background: #0072ff; justify-content: center;">Start Typing</a>
+        </div>
+    </div>
+
+    <!-- Output Oracle -->
+    <div class="card">
+        <div class="game-icon" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);">🔮</div>
+        <h3>Output Oracle</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Predict the program output. Accuracy is everything!
+        </p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_output') }}" class="btn btn-primary"
+                style="width: 100%; background: #6366f1; justify-content: center;">Consult Oracle</a>
+        </div>
+    </div>
+
+    <!-- Binary Blitz -->
+    <div class="card">
+        <div class="game-icon" style="background: linear-gradient(135deg, #00ff41 0%, #008f11 100%);">⚡</div>
+        <h3>Binary Blitz</h3>
+        <p style="margin: 10px 0 20px 0; color: var(--text-muted);">Convert decimals to binary/hex. Don't let the stream
+            overflow!</p>
+        <div style="margin-top: auto; width: 100%;">
+            <a href="{{ url_for('game_binary') }}" class="btn btn-primary"
+                style="width: 100%; background: #008f11; justify-content: center;">Start Blasting</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3>🏆 Recent Leaders</h3>
+    <a href="{{ url_for('view_leaderboards') }}" class="btn btn-secondary"
+        style="font-size: 0.9rem; padding: 10px 20px;">View All Leaders →</a>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: var(--accent-iq); margin-bottom: 15px;">IQ Top 3</h4>
+        <table>
+            {% for row in iq_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: var(--accent-word); margin-bottom: 15px;">Word Top 3</h4>
+        <table>
+            {% for row in word_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: #6366f1; margin-bottom: 15px;">Oracle Top 3</h4>
+        <table>
+            {% for row in output_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: var(--accent-cross); margin-bottom: 15px;">Crossword Top 3</h4>
+        <table>
+            {% for row in cross_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: #f5576c; margin-bottom: 15px;">Memory Top 3</h4>
+        <table>
+            {% for row in memory_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: #0072ff; margin-bottom: 15px;">Typer Top 3</h4>
+        <table>
+            {% for row in typer_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <div class="card" style="padding: 20px;">
+        <h4 style="color: #00ff41; margin-bottom: 15px;">Binary Top 3</h4>
+        <table>
+            {% for row in binary_top[:3] %}
+            <tr>
+                <td style="padding: 10px 0; border: none;"><strong>{{ loop.index }}.</strong> {{ row.username }}
+                </td>
+                <td style="padding: 10px 0; border: none; text-align: right; font-weight: bold;">{{ row.score }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="border:none; color: var(--text-muted);">No scores yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

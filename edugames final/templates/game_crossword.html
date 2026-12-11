@@ -1,0 +1,276 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+
+<div class="container">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div class="game-icon cross" style="margin: 0 auto 15px; width: 60px; height: 60px; font-size: 2rem;">🧩</div>
+        <h2 style="color: var(--text-main);">Level 1: Tech Stack</h2>
+        <p style="color: var(--text-muted);">Fill in the grid. Click a number to view the clue.</p>
+    </div>
+
+    <div class="crossword-container">
+        <!-- Grid -->
+        <div class="crossword-grid"
+            style="--grid-size: {{ grid_size }}; grid-template-columns: repeat(var(--grid-size), 40px);">
+            {% for row in range(grid_size) %}
+            {% for col in range(grid_size) %}
+            {% set cell = grid[row][col] %}
+            <div class="cw-cell {% if cell %}active{% endif %}" data-row="{{ row }}" data-col="{{ col }}">
+                {% if cell %}
+                {% if cell.number %}
+                <span class="cw-number">{{ cell.number }}</span>
+                {% endif %}
+                <input type="text" maxlength="1" class="cw-input" data-wids="{{ cell.words|join(',') }}"
+                    data-char="{{ cell.char }}">
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+
+        <!-- Clues -->
+        <div class="clues-panel">
+            <div class="card">
+                <h3 style="margin-bottom: 20px; color: var(--text-main);">Clues</h3>
+
+                <h4 style="color: var(--accent-cross); margin-bottom: 10px;">Across</h4>
+                <ul class="clue-list">
+                    {% for clue in clues if clue.direction == 'across' %}
+                    <li class="clue-item" data-id="{{ clue.id }}">
+                        <span class="clue-number">{{ clue.id }}</span> {{ clue.clue }}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <h4 style="color: var(--accent-cross); margin-top: 20px; margin-bottom: 10px;">Down</h4>
+                <ul class="clue-list">
+                    {% for clue in clues if clue.direction == 'down' %}
+                    <li class="clue-item" data-id="{{ clue.id }}">
+                        <span class="clue-number">{{ clue.id }}</span> {{ clue.clue }}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <button id="checkBtn" class="btn btn-primary"
+                    style="width: 100%; margin-top: 20px; background: var(--accent-cross);">
+                    Check Puzzle
+                </button>
+                <div id="resultMsg" style="margin-top: 15px; text-align: center; font-weight: bold; min-height: 24px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Safe Template Injection
+        const CLUE_DATA = {{ clues | tojson
+    }};
+
+    // DOM Elements
+    const inputs = document.querySelectorAll('.cw-input');
+    const checkBtn = document.getElementById('checkBtn'); // Fixed ID usage
+    const resultMsg = document.getElementById('resultMsg'); // Fixed ID usage
+
+    // State
+    let currentDirection = 'across'; // 'across' or 'down'
+
+    // --- Navigation Logic ---
+    inputs.forEach((input) => {
+        // 1. Focus: Highlight Row/Col (Visual helper only)
+        input.addEventListener('focus', (e) => {
+            // Potential future enhancement: highlight entire word
+        });
+
+        // 2. Click: Toggle Direction
+        input.addEventListener('click', (e) => {
+            // If already focused, toggle logic
+            // Simple toggle: always flip
+            currentDirection = (currentDirection === 'across') ? 'down' : 'across';
+            console.log("Direction:", currentDirection);
+        });
+
+        // 3. Keydown Logic
+        input.addEventListener('keydown', (e) => {
+            const cell = input.parentElement;
+            const row = parseInt(cell.dataset.row);
+            const col = parseInt(cell.dataset.col);
+
+            // A. Allow standard navigation (Tab) - don't preventDefault
+
+            // B. Letter Input (A-Z, 0-9)
+            if (e.key.length === 1 && e.key.match(/[a-z0-9]/i)) {
+                // We handle the value manually to control focus flow
+                e.preventDefault();
+                input.value = e.key.toUpperCase();
+
+                // Auto-Advance
+                // Move to the next cell in the current direction
+                if (currentDirection === 'across') {
+                    moveFocus(row, col + 1);
+                } else {
+                    moveFocus(row + 1, col);
+                }
+            }
+
+            // C. Backspace
+            else if (e.key === 'Backspace') {
+                e.preventDefault();
+                if (input.value !== '') {
+                    // Just clear current
+                    input.value = '';
+                } else {
+                    // Move back AND clear previous
+                    let nextR = row, nextC = col;
+                    if (currentDirection === 'across') nextC--;
+                    else nextR--;
+
+                    const prevInput = moveFocus(nextR, nextC);
+                    if (prevInput) prevInput.value = ''; // Delete prev content
+                }
+            }
+
+            // D. Arrow Keys
+            else if (e.key === 'ArrowRight') {
+                currentDirection = 'across';
+                moveFocus(row, col + 1);
+            }
+            else if (e.key === 'ArrowLeft') {
+                currentDirection = 'across';
+                moveFocus(row, col - 1);
+            }
+            else if (e.key === 'ArrowDown') {
+                currentDirection = 'down';
+                moveFocus(row + 1, col);
+            }
+            else if (e.key === 'ArrowUp') {
+                currentDirection = 'down';
+                moveFocus(row - 1, col);
+            }
+        });
+    });
+
+    // Helper: Move Focus
+    // Returns the input element focused, or null if failed
+    function moveFocus(r, c) {
+        const nextCell = document.querySelector(`.cw-cell[data-row="${r}"][data-col="${c}"]`);
+        if (nextCell) {
+            const input = nextCell.querySelector('input');
+            if (input) {
+                input.focus();
+                // Optional: select text so typing replaces it
+                // input.select(); 
+                return input;
+            }
+        }
+        return null;
+    }
+
+    // --- Validation Logic ---
+    if (checkBtn) {
+        checkBtn.addEventListener('click', async () => {
+            checkBtn.disabled = true;
+            checkBtn.innerText = "Checking...";
+            resultMsg.innerText = "";
+
+            // 1. Capture Grid State
+            const gridState = {}; // "id" -> "WORD" (Requires mapping)
+            // Actually, backend needs "wid" -> "Guess"
+            // We need to reconstruct words from grid
+
+            // Optimized: Map cells to 'row_col'
+            const cellMap = {};
+            inputs.forEach(inp => {
+                const r = inp.parentElement.dataset.row;
+                const c = inp.parentElement.dataset.col;
+                cellMap[`${r}_${c}`] = inp.value.toUpperCase();
+            });
+
+            // 2. Reconstruct Answers based on Clue Defs
+            const payload = {};
+            CLUE_DATA.forEach(wordDef => {
+                let guess = "";
+                for (let i = 0; i < wordDef.word.length; i++) {
+                    let r = wordDef.start_row + (wordDef.direction === 'down' ? i : 0);
+                    let c = wordDef.start_col + (wordDef.direction === 'across' ? i : 0);
+                    guess += (cellMap[`${r}_${c}`] || "_");
+                }
+                // Do NOT send partials if we want strict control? 
+                // Backend handles it. Send what we have.
+                // If contains empty, maybe send clean or just fail?
+                // Let's send it to let backend determine correctness.
+                if (guess.includes("_")) guess = guess.replace(/_/g, " "); // Send spaces for incomplete
+
+                payload[wordDef.id] = guess.trim();
+            });
+
+            // 3. Send to Backend
+            try {
+                const response = await fetch('/game/crossword/check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ answers: payload })
+                });
+
+                if (!response.ok) throw new Error("Network response was not ok");
+
+                const data = await response.json();
+
+                // 4. Visual Feedback
+                inputs.forEach(inp => {
+                    const parent = inp.parentElement;
+                    parent.classList.remove('correct', 'incorrect');
+
+                    const wids = inp.dataset.wids.split(',');
+                    let isCorrect = false;
+                    let isWrong = false;
+                    let shouldReveal = false;
+
+                    // Logic: A cell is part of multiple words.
+                    wids.forEach(id => {
+                        if (data.results[id]) isCorrect = true;     // This word is solved
+                        else if (data.results.hasOwnProperty(id) && data.results[id] === false) {
+                            // Checked and Wrong -> Reveal
+                            isWrong = true;
+                            shouldReveal = true;
+                        }
+                    });
+
+                    if (isCorrect) {
+                        parent.classList.add('correct');
+                    } else if (isWrong) {
+                        parent.classList.add('incorrect');
+                        if (shouldReveal) {
+                            inp.value = inp.dataset.char; // Reveal correct char
+                            inp.style.color = '#ef4444'; // Red text for correction
+                            inp.readOnly = true; // Lock it
+                        }
+                    }
+                });
+
+                // 5. Score Display
+                resultMsg.innerHTML = `Score: ${data.score}`;
+                if (data.perfect) {
+                    resultMsg.innerHTML += " <br>🎉 PERFECTION! All words correct! 🎉";
+                    // Play sound? Confetti?
+                }
+
+                if (data.unlocked && data.unlocked.length > 0) {
+                    alert("🏆 Achievement Unlocked: " + data.unlocked.join(", "));
+                }
+
+            } catch (e) {
+                console.error(e);
+                resultMsg.innerText = "Error checking solution. Please try again.";
+            } finally {
+                checkBtn.disabled = false;
+                checkBtn.innerText = "Check Puzzle";
+            }
+        });
+    }
+    });
+</script>
+
+
+{% endblock %}

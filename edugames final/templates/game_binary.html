@@ -1,0 +1,178 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+    /* Hacker Terminal Theme Local Override */
+    .hacker-terminal {
+        background-color: #000 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        color: #0f0 !important;
+        border: 2px solid #0f0 !important;
+        box-shadow: 0 0 15px rgba(0, 255, 0, 0.5) !important;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .hacker-terminal h2,
+    .hacker-terminal p,
+    .hacker-terminal span,
+    .hacker-terminal div {
+        color: #0f0 !important;
+        text-shadow: 0 0 5px rgba(0, 255, 0, 0.7);
+    }
+
+    .hacker-terminal .game-icon {
+        background: transparent !important;
+        border: 2px solid #0f0 !important;
+        color: #0f0 !important;
+        box-shadow: 0 0 10px #0f0, inset 0 0 10px #0f0;
+    }
+
+    .hacker-input {
+        background: #000 !important;
+        border: none !important;
+        border-bottom: 2px solid #0f0 !important;
+        color: #0f0 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 1.5rem !important;
+        text-shadow: 0 0 5px #0f0;
+    }
+
+    .hacker-input:focus {
+        outline: none !important;
+        box-shadow: 0 5px 15px rgba(0, 255, 0, 0.2) !important;
+    }
+
+    .hacker-btn {
+        background: #000 !important;
+        border: 1px solid #0f0 !important;
+        color: #0f0 !important;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: all 0.2s;
+        cursor: pointer;
+        padding: 10px 20px;
+    }
+
+    .hacker-btn:hover {
+        background: #0f0 !important;
+        color: #000 !important;
+        box-shadow: 0 0 15px #0f0;
+    }
+
+    /* Scanline effect */
+    .scanline::before {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        z-index: 2;
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+        border-radius: var(--radius-l);
+    }
+</style>
+
+<div class="card align-center hacker-terminal scanline" style="position: relative; overflow: hidden;">
+    <div class="game-icon">⚡</div>
+    <h2>Binary Blitz</h2>
+    <p>System Breach Detected. Decrypt decimal values to binary.</p>
+
+    <div id="game-area" style="margin-top: 30px; position: relative; z-index: 5;">
+        <div style="font-size: 1.5rem; margin-bottom: 15px;">TARGET_VAL: <span id="target-num"
+                style="font-weight: bold; font-size: 2rem;">0</span></div>
+        <div style="font-size: 1.2rem; margin-bottom: 20px;">TTL: <span id="timer">30</span>s</div>
+
+        <input type="text" id="user-input" class="hacker-input" placeholder=">_" autocomplete="off"
+            style="max-width: 300px; text-align: center; letter-spacing: 4px;">
+        <div style="margin-top: 25px;">
+            <button class="btn hacker-btn" onclick="checkAnswer()">EXECUTE</button>
+        </div>
+        <div id="feedback" style="margin-top: 15px; height: 24px; font-weight: bold;"></div>
+    </div>
+
+    <div id="end-screen" style="display: none; margin-top: 30px; position: relative; z-index: 5;">
+        <h3>CONNECTION TERMINATED</h3>
+        <p>DATA_MINED: <span id="final-score">0</span></p>
+        <button class="btn hacker-btn" onclick="location.reload()">RE-INITIATE</button>
+        <a href="{{ url_for('dashboard') }}" class="btn hacker-btn"
+            style="margin-top: 10px; display: inline-block;">ABORT</a>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let timeLeft = 30;
+    let currentTarget = 0;
+    let timerInterval;
+    let isPlaying = true;
+
+    function startGame() {
+        nextRound();
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function nextRound() {
+        currentTarget = Math.floor(Math.random() * 63) + 1; // 1 to 63 (6 bits max)
+        document.getElementById('target-num').innerText = currentTarget;
+        document.getElementById('user-input').value = '';
+        document.getElementById('user-input').focus();
+    }
+
+    function checkAnswer() {
+        if (!isPlaying) return;
+
+        const input = document.getElementById('user-input').value.trim();
+        const correctBinary = currentTarget.toString(2);
+        const feedback = document.getElementById('feedback');
+
+        if (input === correctBinary) {
+            score += 10;
+            timeLeft += 2;
+            feedback.innerText = "ACCESS GRANTED [+10]";
+            nextRound();
+        } else {
+            feedback.innerText = "ACCESS DENIED";
+            // Flash screen red?
+            const term = document.querySelector('.hacker-terminal');
+            term.style.boxShadow = '0 0 15px rgba(255, 0, 0, 0.8)';
+            setTimeout(() => term.style.boxShadow = '0 0 15px rgba(0, 255, 0, 0.5)', 200);
+        }
+    }
+
+    function endGame() {
+        isPlaying = false;
+        clearInterval(timerInterval);
+        document.getElementById('game-area').style.display = 'none';
+        document.getElementById('end-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = score;
+
+        // Save Score
+        fetch('{{ url_for("game_binary") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ score: score })
+        });
+    }
+
+    // Enter Key Support
+    document.getElementById('user-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            checkAnswer();
+        }
+    });
+
+    window.onload = startGame;
+</script>
+
+{% endblock %}

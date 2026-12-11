@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div style="text-align: center; margin-bottom: 50px; animation: fadeIn 0.8s ease;">
+    <h1
+        style="margin-bottom: 10px; font-size: 3rem; background: linear-gradient(to right, #fff, #fbcfe8); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Global Leaderboards</h1>
+    <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">Top champions across all challenges.</p>
+</div>
+
+<div class="dashboard-grid">
+    {% for game, leaders in leaderboards.items() %}
+    <div class="leaderboard-container" style="flex: 1; width: 100%; max-width: 100%; margin: 0; animation-delay: 0.1s;">
+        <div class="card" style="padding: 24px;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2 style="color: var(--primary); font-size: 1.8rem;">{{ game }}</h2>
+            </div>
+
+            {% if leaders %}
+            {% for row in leaders %}
+            <div class="glass-row">
+                <div style="display: flex; align-items: center;">
+                    <span
+                        class="rank-badge {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% else %}rank-other{% endif %}">
+                        {{ loop.index }}
+                    </span>
+                    <span style="color: white; font-weight: 600;">{{ row.username }}</span>
+                    {% if 'user' in session and session['user'] == row.username %}
+                    <span
+                        style="margin-left: 8px; font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: rgba(255,255,255,0.6);">(You)</span>
+                    {% endif %}
+                </div>
+                <div style="font-weight: 800; color: white; font-size: 1.1rem;">{{ row.score }}</div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div style="text-align: center; padding: 30px; color: rgba(255,255,255,0.5);">No scores yet.</div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="text-align: center; margin-top: 40px; animation: fadeInUp 0.8s ease backwards; animation-delay: 0.4s;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary"
+        style="background: rgba(255,255,255,0.1); color: white !important; border-color: rgba(255,255,255,0.2);">← Back
+        to Dashboard</a>
+</div>
+{% endblock %}
